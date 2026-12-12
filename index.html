@@ -88,8 +88,12 @@
   #board{
     position:relative;direction:ltr;
     border-radius:20px;
-    background:rgba(255,255,255,.045);
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.07), 0 24px 50px -26px rgba(0,0,0,.9);
+    background:linear-gradient(180deg, rgba(255,255,255,.018), rgba(255,255,255,.055));
+    box-shadow:
+      inset 0 calc(var(--cs) * 0.05) calc(var(--cs) * 0.13) rgba(0,0,0,.55),
+      inset 0 calc(var(--cs) * -0.022) 0 rgba(255,255,255,.05),
+      inset 0 0 0 1px rgba(255,255,255,.07),
+      0 26px 55px -26px rgba(0,0,0,.95);
     will-change:transform;
   }
   #board.shake{animation:boardShake .24s ease-in-out}
@@ -102,30 +106,46 @@
   .cell{position:absolute;left:0;top:0;width:0;height:0}
   .blk{
     position:absolute;inset:var(--gap);
-    border-radius:calc(var(--gap) * 2.2);
+    border-radius:calc(var(--gap) * 1.8);
     opacity:0;transform:scale(.86);
     transition:opacity .1s ease, transform .1s ease, background .1s linear;
   }
   .cell.empty .blk{
     opacity:1;transform:none;
-    background:rgba(255,255,255,.055);
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.028);
+    background-color:rgba(255,255,255,.038);
+    background-image:linear-gradient(180deg, rgba(0,0,0,.20), rgba(255,255,255,.05));
+    box-shadow:
+      inset 0 calc(var(--cs) * 0.028) calc(var(--cs) * 0.048) rgba(0,0,0,.42),
+      inset 0 calc(var(--cs) * -0.018) calc(var(--cs) * 0.035) rgba(255,255,255,.085),
+      inset 0 0 0 1px rgba(255,255,255,.028);
   }
   .cell.on .blk{
-    opacity:1;transform:none;background:var(--c);
+    opacity:1;transform:none;
+    background-color:var(--c);
+    background-image:
+      radial-gradient(56% 44% at 30% 20%, rgba(255,255,255,.55), rgba(255,255,255,0) 72%),
+      linear-gradient(180deg, rgba(255,255,255,.32) 0%, rgba(255,255,255,.05) 42%, rgba(0,0,0,.12) 66%, rgba(0,0,0,.32) 100%);
     box-shadow:
-      inset 0 calc(var(--cs) * -0.07) 0 rgba(0,0,0,.17),
-      inset 0 calc(var(--cs) * 0.05) 0 rgba(255,255,255,.24);
+      inset 0 calc(var(--cs) * 0.044) 0 rgba(255,255,255,.38),
+      inset 0 calc(var(--cs) * -0.070) 0 rgba(0,0,0,.36),
+      inset calc(var(--cs) * 0.020) 0 calc(var(--cs) * 0.030) rgba(255,255,255,.10),
+      inset 0 0 calc(var(--cs) * 0.10) rgba(0,0,0,.16),
+      0 calc(var(--cs) * 0.060) calc(var(--cs) * 0.11) rgba(0,0,0,.50),
+      0 calc(var(--cs) * 0.015) calc(var(--cs) * 0.02) rgba(0,0,0,.32);
   }
   .cell.ghost .blk{
     opacity:1;transform:none;border:0;
-    background:rgba(255,255,255,.55);
-    box-shadow:none;
+    background:rgba(255,255,255,.58);
+    box-shadow:
+      0 0 0 2px rgba(255,255,255,.75),
+      inset 0 0 0 2px rgba(255,255,255,.5);
   }
   .cell.bad .blk{
     opacity:1;transform:none;border:0;
     background:rgba(255,77,109,.62);
-    box-shadow:none;
+    box-shadow:
+      0 0 0 2px rgba(255,120,140,.85),
+      inset 0 0 0 2px rgba(255,255,255,.35);
   }
   .cell.new .blk{animation:popIn .18s cubic-bezier(.2,1.4,.5,1)}
   @keyframes popIn{from{transform:scale(.5);opacity:.25}to{transform:scale(1);opacity:1}}
@@ -156,8 +176,11 @@
   .slot{
     position:relative;flex:1 1 0;max-width:var(--tray-h);height:100%;
     display:flex;align-items:center;justify-content:center;
-    border-radius:16px;background:rgba(255,255,255,.045);
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);
+    border-radius:16px;background:rgba(255,255,255,.03);
+    box-shadow:
+      inset 0 3px 9px rgba(0,0,0,.38),
+      inset 0 -1px 0 rgba(255,255,255,.05),
+      inset 0 0 0 1px rgba(255,255,255,.04);
     transition:background .2s ease, opacity .25s ease;
   }
   .slot.lifted{background:rgba(255,255,255,.015)}
@@ -165,9 +188,15 @@
   .piece{position:relative}
   .pb{
     position:absolute;
+    background-image:
+      radial-gradient(56% 44% at 30% 20%, rgba(255,255,255,.55), rgba(255,255,255,0) 72%),
+      linear-gradient(180deg, rgba(255,255,255,.32) 0%, rgba(255,255,255,.05) 42%, rgba(0,0,0,.12) 66%, rgba(0,0,0,.32) 100%);
     box-shadow:
-      inset 0 calc(var(--cs) * -0.05) 0 rgba(0,0,0,.16),
-      inset 0 calc(var(--cs) * 0.04) 0 rgba(255,255,255,.24);
+      inset 0 calc(var(--cs) * 0.044) 0 rgba(255,255,255,.36),
+      inset 0 calc(var(--cs) * -0.070) 0 rgba(0,0,0,.34),
+      inset calc(var(--cs) * 0.020) 0 calc(var(--cs) * 0.030) rgba(255,255,255,.09),
+      inset 0 0 calc(var(--cs) * 0.10) rgba(0,0,0,.15),
+      0 calc(var(--cs) * 0.055) calc(var(--cs) * 0.10) rgba(0,0,0,.45);
   }
 
   #hint{
@@ -182,8 +211,18 @@
     filter:drop-shadow(0 12px 20px rgba(0,0,0,.5));
     will-change:transform;
   }
-  #ghost .gb{position:absolute;border-radius:8px;background:var(--c);
-    box-shadow:inset 0 calc(var(--cs) * -0.06) 0 rgba(0,0,0,.18), inset 0 calc(var(--cs) * 0.05) 0 rgba(255,255,255,.26);
+  #ghost .gb{
+    position:absolute;border-radius:8px;
+    background-color:var(--c);
+    background-image:
+      radial-gradient(56% 44% at 30% 20%, rgba(255,255,255,.55), rgba(255,255,255,0) 72%),
+      linear-gradient(180deg, rgba(255,255,255,.32) 0%, rgba(255,255,255,.05) 42%, rgba(0,0,0,.12) 66%, rgba(0,0,0,.32) 100%);
+    box-shadow:
+      inset 0 calc(var(--cs) * 0.044) 0 rgba(255,255,255,.36),
+      inset 0 calc(var(--cs) * -0.070) 0 rgba(0,0,0,.34),
+      inset calc(var(--cs) * 0.020) 0 calc(var(--cs) * 0.030) rgba(255,255,255,.09),
+      inset 0 0 calc(var(--cs) * 0.10) rgba(0,0,0,.15),
+      0 calc(var(--cs) * 0.055) calc(var(--cs) * 0.10) rgba(0,0,0,.45);
   }
 
   /* ===== شاشة النهاية ===== */
@@ -489,6 +528,7 @@ function renderTray(){
 
     const el = document.createElement('div');
     el.className = 'piece';
+    el.style.setProperty('--cs', ts.toFixed(2) + 'px');
     el.style.width = (p.w * ts) + 'px';
     el.style.height = (p.h * ts) + 'px';
 
@@ -501,8 +541,8 @@ function renderTray(){
       b.style.top = (dr * ts + gap / 2) + 'px';
       b.style.width = (ts - gap) + 'px';
       b.style.height = (ts - gap) + 'px';
-      b.style.background = p.color;
-      b.style.borderRadius = Math.max(3, ts * 0.24) + 'px';
+      b.style.backgroundColor = p.color;
+      b.style.borderRadius = Math.max(3, ts * 0.20) + 'px';
       el.appendChild(b);
     }
     slot.appendChild(el);
@@ -595,8 +635,8 @@ let drag = null;
 
 function blockCss(dr, dc, size, gap, color){
   return 'left:' + (dc * size + gap / 2) + 'px;top:' + (dr * size + gap / 2) +
-         'px;width:' + (size - gap) + 'px;height:' + (size - gap) + 'px;background:' + color +
-         ';border-radius:' + Math.max(4, size * 0.24) + 'px';
+         'px;width:' + (size - gap) + 'px;height:' + (size - gap) + 'px;background-color:' + color +
+         ';border-radius:' + Math.max(4, size * 0.20) + 'px';
 }
 
 function startDrag(e, idx){
@@ -630,6 +670,7 @@ function startDrag(e, idx){
   ghost.style.width = (piece.w * cellSize) + 'px';
   ghost.style.height = (piece.h * cellSize) + 'px';
   ghost.style.setProperty('--c', piece.color);
+  ghost.style.setProperty('--cs', cellSize.toFixed(2) + 'px');
   const gap = Math.max(4, cellSize * 0.26);   // القطعة في اليد أصغر شوية عشان خلايا الهدف تبان حواليها
   for (let k = 0; k < piece.cells.length; k++){
     const b = document.createElement('div');
