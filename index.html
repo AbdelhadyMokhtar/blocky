@@ -218,6 +218,11 @@
   .skin-light i:nth-child(3){background-color:#f6c445}
   .skin-light i:nth-child(4){background-color:#f2544f}
   .version{text-align:center;font-size:11.5px;color:var(--ink-soft);margin-top:12px;font-weight:600}
+  .row.best .crownval{display:flex;align-items:center;gap:6px}
+  .row.best svg{width:20px;height:20px;color:var(--crown)}
+  .pause-panel{text-align:center;padding:24px 20px 20px}
+  .pause-panel h2{font-size:21px;font-weight:800;margin-bottom:4px}
+  .pause-panel .sub{font-size:13px;color:var(--ink-soft);margin-bottom:18px}
 
   .start-panel{text-align:center;padding:26px 22px 24px}
   .logo{width:78px;height:78px;display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 auto 16px}
@@ -320,13 +325,25 @@
   </div>
 </div>
 
+<div id="pause" class="overlay hidden" role="dialog" aria-modal="true" aria-label="اللعبة متوقفة">
+  <div class="panel pause-panel">
+    <h2>اللعبة متوقفة</h2>
+    <p class="sub">اللوح مستني رجوعك</p>
+    <div class="panel-actions">
+      <button id="resumeBtn" class="bigbtn">متابعة</button>
+      <button id="pauseRestart" class="bigbtn alt">إعادة اللعب</button>
+      <button id="pauseHome" class="bigbtn alt">الرئيسية</button>
+    </div>
+  </div>
+</div>
+
 <div id="over" class="overlay hidden">
   <div class="card">
     <h2>انتهت اللعبة</h2>
     <p class="sub">مفيش مكان للقطع الجديدة</p>
     <div class="rows">
       <div class="row"><span>نقاطك</span><b id="finalScore">0</b></div>
-      <div class="row best"><span>أفضل نتيجة</span><b id="finalBest">0</b></div>
+      <div class="row best"><span>أفضل نتيجة</span><b class="crownval"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.4 7.6l4.3 3.3L12 3.9l5.3 7 4.3-3.3-1.9 11.2a1 1 0 0 1-1 .8H5.3a1 1 0 0 1-1-.8z"/></svg><span id="finalBest">0</span></b></div>
     </div>
     <div id="newBest" class="badge hidden">أفضل نتيجة جديدة</div>
     <button id="again" class="bigbtn">العب تاني</button>
@@ -581,8 +598,27 @@ function maybeSaveBest(){
 }
 
 /* ---------- لوحة النقاط ---------- */
+let shownScore = 0, scoreRaf = null;
+function animateScore(){
+  const target = state.score;
+  if (scoreRaf){ cancelAnimationFrame(scoreRaf); scoreRaf = null; }
+  const from = shownScore;
+  if (from === target){ scoreEl.textContent = String(target); return; }
+  const dur = Math.min(520, 150 + Math.abs(target - from) * 10);
+  const t0 = performance.now();
+  function step(t){
+    const k = Math.min(1, (t - t0) / dur);
+    const e = 1 - Math.pow(1 - k, 3);
+    shownScore = Math.round(from + (target - from) * e);
+    scoreEl.textContent = String(shownScore);
+    if (k < 1) scoreRaf = requestAnimationFrame(step);
+    else { scoreRaf = null; shownScore = target; scoreEl.textContent = String(target); }
+  }
+  scoreRaf = requestAnimationFrame(step);
+}
+
 function updateHUD(bump){
-  scoreEl.textContent = String(state.score);
+  animateScore();
   bestEl.textContent = String(Math.max(state.best, state.score));
   const sb = document.getElementById('sheetBest');
   if (sb) sb.textContent = String(Math.max(state.best, state.score));
@@ -778,7 +814,7 @@ function blockCss(dr, dc, size, gap, color){
 }
 
 function startDrag(e, idx){
-  if (state.over || state.busy || drag) return;
+  if (paused || state.over || state.busy || drag) return;
   const piece = state.tray[idx];
   if (!piece || piece.used) return;
   if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -1091,6 +1127,8 @@ function newGame(){
   clearPreview();
   state.tray = newTray();
   paint();
+  shownScore = 0;
+  scoreEl.textContent = '0';
   updateHUD(false);
   overEl.classList.add('hidden');
   renderTray();
@@ -1182,7 +1220,10 @@ function syncToggleUI(){
 }
 function openSheet(){ syncToggleUI(); sheetEl.classList.remove('hidden'); SFX.tap(); }
 function closeSheet(){ sheetEl.classList.add('hidden'); }
-function showStart(){ startEl.classList.remove('hidden'); }
+function showStart(){
+  startEl.classList.remove('hidden');
+  if (hintEl) hintEl.classList.remove('show');
+}
 
 document.getElementById('gear').addEventListener('click', openSheet);
 document.getElementById('sheetClose').addEventListener('click', function(){ closeSheet(); SFX.tap(); });
@@ -1232,6 +1273,28 @@ document.querySelectorAll('.skin').forEach(function(b){
   b.addEventListener('click', function(){ applySkin(b.dataset.skin); });
 });
 
+const pauseEl = document.getElementById('pause');
+let paused = false;
+function openPause(){
+  if (state.over) return;
+  paused = true;
+  pauseEl.classList.remove('hidden');
+}
+function closePause(){ paused = false; pauseEl.classList.add('hidden'); }
+document.getElementById('resumeBtn').addEventListener('click', function(){ closePause(); SFX.tap(); });
+document.getElementById('pauseRestart').addEventListener('click', function(){ closePause(); newGame(); });
+document.getElementById('pauseHome').addEventListener('click', function(){ closePause(); showStart(); });
+
+function pushGuard(){ try { history.pushState({ blocky: 1 }, ''); } catch (e) {} }
+window.addEventListener('popstate', function(){
+  if (!sheetEl.classList.contains('hidden')){ closeSheet(); pushGuard(); return; }
+  if (!pauseEl.classList.contains('hidden')){ closePause(); pushGuard(); return; }
+  if (!startEl.classList.contains('hidden')){ pushGuard(); return; }
+  if (!overEl.classList.contains('hidden')){ pushGuard(); return; }
+  openPause();
+  pushGuard();
+});
+
 document.getElementById('replayBtn').addEventListener('click', function(){ closeSheet(); newGame(); });
 document.getElementById('homeBtn').addEventListener('click', function(){ closeSheet(); showStart(); });
 document.getElementById('startPlay').addEventListener('click', function(){ startEl.classList.add('hidden'); newGame(); });
@@ -1250,7 +1313,9 @@ if (window.ResizeObserver){
 }
 window.addEventListener('orientationchange', function(){ setTimeout(layout, 250); });
 document.addEventListener('visibilitychange', function(){
-  if (document.hidden) persistBest();
+  if (!document.hidden) return;
+  persistBest();
+  if (!state.over && sheetEl.classList.contains('hidden') && startEl.classList.contains('hidden')) openPause();
 });
 
 /* ---------- إقلاع ---------- */
@@ -1264,6 +1329,9 @@ if (QS.get('demo') === '1'){
   requestAnimationFrame(function(){ layout(); });
   setTimeout(layout, 320);
 }
+if (QS.get('demo') === '1' || QS.get('sheet') === '1'){ /* screenshots land on the board */ }
+else { showStart(); }
+pushGuard();
 syncToggleUI();
 updateSkinUI();
 document.querySelectorAll('[data-version]').forEach(function(el){ el.textContent = CONFIG.version; });
