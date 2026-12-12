@@ -104,13 +104,13 @@
     border-radius:calc(var(--cs) * var(--tile-r));background:#fff;animation:cellFlash .34s ease-out forwards}
   @keyframes cellFlash{0%{opacity:.95}55%{opacity:.5}100%{opacity:0}}
 
-  .pop{position:absolute;z-index:8;pointer-events:none;white-space:nowrap;font-weight:900;font-size:46px;
+  .pop{position:absolute;z-index:8;pointer-events:none;white-space:nowrap;font-weight:900;font-size:35px;
     letter-spacing:-.5px;color:#fff;opacity:0;line-height:1;
     text-shadow:1.8px 0 0 #0a1338,-1.8px 0 0 #0a1338,0 1.8px 0 #0a1338,0 -1.8px 0 #0a1338,
       1.4px 1.4px 0 #0a1338,-1.4px -1.4px 0 #0a1338,1.4px -1.4px 0 #0a1338,-1.4px 1.4px 0 #0a1338,
       0 8px 20px rgba(0,0,0,.55),0 0 30px rgba(140,190,255,.55);
     animation:popInOut .98s cubic-bezier(.2,1.35,.4,1) forwards}
-  .pop.big{font-size:52px}
+  .pop.big{font-size:50px}
   @keyframes popInOut{
     0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}
     16%{opacity:1;transform:translate(-50%,-50%) scale(1.14)}
@@ -192,6 +192,32 @@
   .tg[aria-pressed="true"] .sw{background:var(--accent)}
   .tg[aria-pressed="true"] .sw i{transform:translateX(18px)}
   .panel-actions{display:flex;flex-direction:column;gap:10px}
+  .best-row{display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 14px;
+    color:var(--crown);font-weight:800;font-size:20px;line-height:1}
+  .best-row svg{width:22px;height:22px}
+  .best-row span{font-size:12px;font-weight:700;color:var(--ink-soft);margin-inline-start:3px}
+  .skins-wrap{margin:0 0 16px}
+  .skins-label{font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:8px}
+  .skins{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .skin{display:flex;align-items:center;gap:10px;padding:7px;border:0;border-radius:16px;background:var(--tg-bg);
+    color:var(--sheet-fg);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;
+    transition:box-shadow .15s,transform .1s}
+  .skin:active{transform:scale(.97)}
+  .skin[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent)}
+  .skin-mini{width:42px;height:42px;border-radius:11px;display:grid;grid-template-columns:1fr 1fr;gap:2px;
+    padding:4px;flex:0 0 auto}
+  .skin-mini i{border-radius:3px;background-image:var(--tile-img);box-shadow:0 1px 0 rgba(0,0,0,.22)}
+  .skin-blue{background:#27428f}
+  .skin-blue i:nth-child(1){background-color:#1e4be8}
+  .skin-blue i:nth-child(2){background-color:#12b23a}
+  .skin-blue i:nth-child(3){background-color:#d81717}
+  .skin-blue i:nth-child(4){background-color:#0fc3ea}
+  .skin-light{background:#eef1f8}
+  .skin-light i:nth-child(1){background-color:#3f7ff5}
+  .skin-light i:nth-child(2){background-color:#33bf72}
+  .skin-light i:nth-child(3){background-color:#f6c445}
+  .skin-light i:nth-child(4){background-color:#f2544f}
+  .version{text-align:center;font-size:11.5px;color:var(--ink-soft);margin-top:12px;font-weight:600}
 
   .start-panel{text-align:center;padding:26px 22px 24px}
   .logo{width:78px;height:78px;display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 auto 16px}
@@ -237,6 +263,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
+    <div class="best-row">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.4 7.6l4.3 3.3L12 3.9l5.3 7 4.3-3.3-1.9 11.2a1 1 0 0 1-1 .8H5.3a1 1 0 0 1-1-.8z"/></svg>
+      <b id="sheetBest">0</b><span>أفضل نتيجة</span>
+    </div>
     <div class="toggles">
       <button class="tg" data-k="sound" aria-pressed="true">
         <span class="tg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.2h3.2L11.4 6v12L7.2 14.8H4z" fill="currentColor" stroke="none"/><path d="M15 9.4a3.7 3.7 0 0 1 0 5.2"/><path d="M17.8 6.8a7.4 7.4 0 0 1 0 10.4"/></svg></span>
@@ -254,6 +284,19 @@
         <span class="sw"><i></i></span>
       </button>
     </div>
+    <div class="skins-wrap">
+      <div class="skins-label">المظهر</div>
+      <div class="skins">
+        <button class="skin" data-skin="blue" aria-pressed="true">
+          <span class="skin-mini skin-blue" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>أزرق</span>
+        </button>
+        <button class="skin" data-skin="light" aria-pressed="false">
+          <span class="skin-mini skin-light" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>فاتح</span>
+        </button>
+      </div>
+    </div>
     <div class="panel-actions">
       <button id="replayBtn" class="bigbtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20.2 4.2v5.4h-5.4"/></svg>
@@ -264,6 +307,7 @@
         الرئيسية
       </button>
     </div>
+    <div class="version"><span data-name>بلوكي</span> · نسخة <span data-version>1.0</span></div>
   </div>
 </div>
 
@@ -301,6 +345,7 @@ const CONFIG = {
   size: 8,
   traySize: 3,
   bestKey: 'blocky_best_v1',
+  version: '1.0',
   colors: ['#ff7a7a','#ffc94a','#4fd6a3','#57c7f2','#a98bff','#ff8fc0'],
   cellGap: 0.10,     // نسبة الفراغ داخل الخلية
   lift: 0.9,         // ارتفاع القطعة عن الإصبع (بعدد الخلايا)
@@ -325,13 +370,14 @@ const RAD = THEMES[THEME].r;
    الإعدادات المحفوظة + الصوت + الاهتزاز
    ================================================================== */
 const SET_KEY = 'blocky_settings_v1';
-const settings = {sound:true, music:false, haptics:true};
+const settings = {sound:true, music:false, haptics:true, skin:'blue'};
 try {
   const raw = localStorage.getItem(SET_KEY);
   if (raw){
     const o = JSON.parse(raw);
     if (o && typeof o === 'object'){
       ['sound','music','haptics'].forEach(function(k){ if (typeof o[k] === 'boolean') settings[k] = o[k]; });
+      if (typeof o.skin === 'string' && THEMES[o.skin]) settings.skin = o.skin;
     }
   }
 } catch (e) {}
@@ -406,8 +452,16 @@ function musicStart(){
 function musicStop(){ if (musicTimer){ clearInterval(musicTimer); musicTimer = null; } }
 function syncMusic(){ if (settings.music) musicStart(); else musicStop(); }
 
+if (!QS.get('style') && THEMES[settings.skin] && settings.skin !== THEME){
+  document.documentElement.setAttribute('data-style', settings.skin);
+  CONFIG.colors = THEMES[settings.skin].colors.slice();
+  CONFIG.cellGap = THEMES[settings.skin].gap;
+}
+function themeMetaColor(){
+  return document.documentElement.getAttribute('data-style') === 'blue' ? '#27428f' : '#eef1f8';
+}
 const metaTheme = document.querySelector('meta[name="theme-color"]');
-if (metaTheme) metaTheme.setAttribute('content', THEME === 'blue' ? '#27428f' : '#eef1f8');
+if (metaTheme) metaTheme.setAttribute('content', themeMetaColor());
 
 document.title = CONFIG.name;
 document.querySelectorAll('[data-name]').forEach(function(el){ el.textContent = CONFIG.name; });
@@ -530,6 +584,8 @@ function maybeSaveBest(){
 function updateHUD(bump){
   scoreEl.textContent = String(state.score);
   bestEl.textContent = String(Math.max(state.best, state.score));
+  const sb = document.getElementById('sheetBest');
+  if (sb) sb.textContent = String(Math.max(state.best, state.score));
   if (bump){
     scoreEl.classList.remove('bump');
     void scoreEl.offsetWidth;
@@ -908,7 +964,7 @@ function placePiece(piece, r, c){
   setTimeout(function(){
     for (let i = 0; i < idList.length; i++) cells[idList[i]].classList.add('clearing');
     showFloat(gain, center.x, center.y, lines > 1);
-    if (popText) showPop(popText, center.x, center.y - cellSize * 0.15, boardCleared);
+    if (popText) showPop(popText, center.x, center.y - cellSize * 1.15, boardCleared);
     if (lines >= 2 || boardCleared) showBurst(center.x, center.y, clrColors);
     flashScore();
     haptic(combo ? [12, 40, 18] : 14);
@@ -928,8 +984,8 @@ function showFloat(gain, x, y, big){
   const el = document.createElement('div');
   el.className = 'float' + (big ? ' combo' : '');
   el.textContent = '+' + gain;
-  el.style.left = (x + cellSize * 0.55) + 'px';
-  el.style.top = (y + cellSize * 0.95) + 'px';
+  el.style.left = (x + cellSize * 0.6) + 'px';
+  el.style.top = (y + cellSize * 0.35) + 'px';
   boardEl.appendChild(el);
   setTimeout(function(){ el.remove(); }, 1000);
 }
@@ -1144,6 +1200,38 @@ document.querySelectorAll('.tg').forEach(function(btn){
   });
 });
 
+function updateSkinUI(){
+  document.querySelectorAll('.skin').forEach(function(b){
+    b.setAttribute('aria-pressed', b.dataset.skin === document.documentElement.getAttribute('data-style') ? 'true' : 'false');
+  });
+}
+function applySkin(name){
+  if (!THEMES[name]) return;
+  const oldCols = CONFIG.colors.slice();
+  document.documentElement.setAttribute('data-style', name);
+  CONFIG.colors = THEMES[name].colors.slice();
+  CONFIG.cellGap = THEMES[name].gap;
+  const remap = function(c){
+    const i = oldCols.indexOf(c);
+    return i === -1 ? c : CONFIG.colors[i % CONFIG.colors.length];
+  };
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++){
+    if (state.grid[r] && state.grid[r][c]) state.grid[r][c] = remap(state.grid[r][c]);
+  }
+  for (let i = 0; i < state.tray.length; i++) if (state.tray[i]) state.tray[i].color = remap(state.tray[i].color);
+  paint();
+  renderTray();
+  settings.skin = name;
+  saveSettings();
+  updateSkinUI();
+  if (metaTheme) metaTheme.setAttribute('content', themeMetaColor());
+  SFX.tap();
+  haptic(10);
+}
+document.querySelectorAll('.skin').forEach(function(b){
+  b.addEventListener('click', function(){ applySkin(b.dataset.skin); });
+});
+
 document.getElementById('replayBtn').addEventListener('click', function(){ closeSheet(); newGame(); });
 document.getElementById('homeBtn').addEventListener('click', function(){ closeSheet(); showStart(); });
 document.getElementById('startPlay').addEventListener('click', function(){ startEl.classList.add('hidden'); newGame(); });
@@ -1177,6 +1265,8 @@ if (QS.get('demo') === '1'){
   setTimeout(layout, 320);
 }
 syncToggleUI();
+updateSkinUI();
+document.querySelectorAll('[data-version]').forEach(function(el){ el.textContent = CONFIG.version; });
 if (QS.get('sheet') === '1'){ openSheet(); }
 
 })();
