@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no,maximum-scale=1">
-<meta name="theme-color" content="#eef1f8">
+<meta name="theme-color" content="#27428f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>بلوكي</title>
@@ -24,11 +24,11 @@
     --board-frame:none;
     --board-shadow:0 14px 30px -18px rgba(45,62,110,.38);
     --tile-r:.09;
-    --tile-img:linear-gradient(180deg,rgba(255,255,255,.44) 0 21%,rgba(255,255,255,0) 21% 100%),linear-gradient(90deg,rgba(0,0,0,0) 0 85%,rgba(0,0,0,.19) 85% 100%),linear-gradient(180deg,rgba(0,0,0,0) 0 87%,rgba(0,0,0,.17) 87% 100%);
+    --tile-img:linear-gradient(180deg,rgba(255,255,255,.30) 0 20%,rgba(255,255,255,0) 20% 100%),linear-gradient(90deg,rgba(0,0,0,0) 0 85%,rgba(0,0,0,.18) 85% 100%),linear-gradient(180deg,rgba(0,0,0,0) 0 87%,rgba(0,0,0,.16) 87% 100%);
     --tile-shadow:0 2px 0 rgba(30,45,85,.20),0 5px 7px -3px rgba(30,45,85,.28);
     --ghost-bg:rgba(75,127,232,.15);--ghost-ring:rgba(75,127,232,.55);
     --bad-bg:rgba(242,84,79,.15);--bad-ring:rgba(242,84,79,.6);
-    --score-color:var(--ink);
+    --score-color:var(--ink);--score-glow:none;
     --slot-bg:transparent;--slot-shadow:none;--tray-bar:none;
     --sheet-bg:#ffffff;--sheet-fg:#2f3a52;--sheet-shadow:0 26px 60px -26px rgba(30,45,85,.5);
     --tg-bg:#f3f6fd;--switch-off:#dfe4f0;
@@ -36,17 +36,21 @@
     --scrim:rgba(28,40,72,.34);
   }
   html[data-style="blue"]{
-    --bg:#3d5aab;--ink:#ffffff;--ink-soft:#b9c8ee;--accent:#9ed3ff;--crown:#ffcf4a;
-    --board-bg:#22336a;
-    --cell-bg:#31468a;
-    --board-shadow:0 14px 30px -18px rgba(0,0,0,.55);
+    --bg:#27428f;--ink:#ffffff;--ink-soft:#a7bce8;--accent:#7fc4ff;--crown:#ffc32e;
+    --board-bg:#071242;--cell-bg:#0b1746;
+    --board-frame:0 0 0 1px rgba(120,160,255,.34);
+    --board-shadow:0 18px 34px -18px rgba(0,0,0,.6);
+    --tile-img:linear-gradient(180deg,rgba(255,255,255,.26) 0 20%,rgba(255,255,255,0) 20% 100%),linear-gradient(90deg,rgba(0,0,0,0) 0 86%,rgba(0,0,0,.17) 86% 100%),linear-gradient(180deg,rgba(0,0,0,0) 0 88%,rgba(0,0,0,.21) 88% 100%);
+    --tile-shadow:0 3px 0 rgba(0,0,0,.34),0 7px 11px -4px rgba(0,0,0,.55);
+    --score-glow:0 0 20px rgba(150,190,255,.35);
     --ghost-bg:rgba(255,255,255,.22);--ghost-ring:rgba(255,255,255,.7);
     --bad-bg:rgba(255,80,80,.3);--bad-ring:rgba(255,120,120,.85);
-    --sheet-bg:#2b3f7a;--sheet-fg:#ffffff;--sheet-shadow:0 26px 60px -26px rgba(0,0,0,.65);
-    --tg-bg:rgba(255,255,255,.09);--switch-off:rgba(255,255,255,.22);
-    --btn-bg:#9ed3ff;--btn-fg:#1d2f63;--btn2-bg:rgba(255,255,255,.14);--btn2-fg:#ffffff;
-    --scrim:rgba(10,18,45,.42);
+    --sheet-bg:#2e4e9e;--sheet-fg:#ffffff;--sheet-shadow:0 26px 60px -26px rgba(0,0,0,.7);
+    --tg-bg:rgba(255,255,255,.10);--switch-off:rgba(255,255,255,.24);
+    --btn-bg:#8fd0ff;--btn-fg:#16306b;--btn2-bg:rgba(255,255,255,.15);--btn2-fg:#ffffff;
+    --scrim:rgba(6,12,38,.5);
   }
+  html[data-style="blue"] body{background:linear-gradient(180deg,#2c4a99 0%,#25418b 42%,#203b80 100%)}
 
   #app{position:fixed;inset:0;display:flex;flex-direction:column;
     padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
@@ -61,7 +65,7 @@
   .icon-btn svg{width:27px;height:27px}
   .score-big{text-align:center;font-size:64px;font-weight:800;line-height:1;letter-spacing:-1.5px;
     color:var(--ink);padding:8px 0 0;font-variant-numeric:tabular-nums}
-  .score-big b{display:inline-block;will-change:transform}
+  .score-big b{display:inline-block;will-change:transform;text-shadow:var(--score-glow)}
   .score-big b.bump{animation:bump .26s cubic-bezier(.3,1.5,.5,1)}
   @keyframes bump{0%{transform:scale(1)}45%{transform:scale(1.12)}100%{transform:scale(1)}}
 
@@ -89,10 +93,42 @@
   @keyframes popOut{0%{transform:scale(1);opacity:1;filter:brightness(1)}40%{transform:scale(1.1);opacity:1;filter:brightness(1.5)}100%{transform:scale(.2);opacity:0}}
 
   .float{position:absolute;left:50%;top:50%;z-index:6;pointer-events:none;white-space:nowrap;
-    font-weight:800;font-size:27px;color:var(--accent);text-shadow:0 2px 10px rgba(20,35,70,.25);
+    font-weight:900;font-size:25px;color:#fff;
+    text-shadow:1.4px 0 0 #0a1338,-1.4px 0 0 #0a1338,0 1.4px 0 #0a1338,0 -1.4px 0 #0a1338,
+      0 6px 14px rgba(0,0,0,.5),0 0 18px rgba(160,205,255,.5);
     animation:floatUp .95s ease-out forwards}
-  .float.combo{font-size:34px}
+  .float.combo{font-size:30px}
   @keyframes floatUp{0%{opacity:0;transform:translate(-50%,-25%) scale(.75)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-190%) scale(1)}}
+
+  .cell.flash::after{content:"";position:absolute;inset:var(--gap);z-index:2;pointer-events:none;
+    border-radius:calc(var(--cs) * var(--tile-r));background:#fff;animation:cellFlash .34s ease-out forwards}
+  @keyframes cellFlash{0%{opacity:.95}55%{opacity:.5}100%{opacity:0}}
+
+  .pop{position:absolute;z-index:8;pointer-events:none;white-space:nowrap;font-weight:900;font-size:46px;
+    letter-spacing:-.5px;color:#fff;opacity:0;line-height:1;
+    text-shadow:1.8px 0 0 #0a1338,-1.8px 0 0 #0a1338,0 1.8px 0 #0a1338,0 -1.8px 0 #0a1338,
+      1.4px 1.4px 0 #0a1338,-1.4px -1.4px 0 #0a1338,1.4px -1.4px 0 #0a1338,-1.4px 1.4px 0 #0a1338,
+      0 8px 20px rgba(0,0,0,.55),0 0 30px rgba(140,190,255,.55);
+    animation:popInOut .98s cubic-bezier(.2,1.35,.4,1) forwards}
+  .pop.big{font-size:52px}
+  @keyframes popInOut{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}
+    16%{opacity:1;transform:translate(-50%,-50%) scale(1.14)}
+    28%{transform:translate(-50%,-50%) scale(1)}
+    70%{opacity:1;transform:translate(-50%,-58%) scale(1)}
+    100%{opacity:0;transform:translate(-50%,-96%) scale(.96)}}
+
+  .burst{position:absolute;z-index:7;width:0;height:0;pointer-events:none}
+  .burst i{position:absolute;left:0;top:0;width:var(--sz);height:var(--sz);border-radius:50%;opacity:0;
+    background:radial-gradient(circle,#fff 0 32%,var(--sc) 62%,rgba(255,255,255,0) 100%);
+    animation:spark .66s ease-out forwards;animation-delay:var(--dl)}
+  @keyframes spark{
+    0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--a)) translateY(0) scale(.35)}
+    14%{opacity:1}
+    100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(-1 * var(--d))) scale(.2)}}
+
+  .score-big b.hit{animation:scoreHit .44s ease}
+  @keyframes scoreHit{0%{transform:scale(1);filter:brightness(1)}34%{transform:scale(1.15);filter:brightness(1.6)}100%{transform:scale(1);filter:brightness(1)}}
 
   #tray{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:14px;
     height:var(--tray-h);width:100%;padding:0 2px;position:relative}
@@ -262,7 +298,7 @@
    ================================================================== */
 const CONFIG = {
   name: 'بلوكي',
-  size: 6,
+  size: 8,
   traySize: 3,
   bestKey: 'blocky_best_v1',
   colors: ['#ff7a7a','#ffc94a','#4fd6a3','#57c7f2','#a98bff','#ff8fc0'],
@@ -277,9 +313,9 @@ const CONFIG = {
 const QS = new URLSearchParams(location.search);
 const THEMES = {
   light: {colors:['#3f7ff5','#33bf72','#f6c445','#f2544f','#9a6bf0','#2fc4d8'], r:0.09, gap:0.026},
-  blue:  {colors:['#58cf4a','#35c3e8','#f05a5a','#ffc93c','#a97bf5','#ff8a3d'], r:0.09, gap:0.030}
+  blue:  {colors:['#1e4be8','#12b23a','#d81717','#0fc3ea','#f5c517','#8c3ce8'], r:0.09, gap:0.030}
 };
-const THEME = THEMES[(QS.get('style') || '').toLowerCase()] ? (QS.get('style') || '').toLowerCase() : 'light';
+const THEME = THEMES[(QS.get('style') || '').toLowerCase()] ? (QS.get('style') || '').toLowerCase() : 'blue';
 document.documentElement.setAttribute('data-style', THEME);
 CONFIG.colors = THEMES[THEME].colors.slice();
 CONFIG.cellGap = THEMES[THEME].gap;
@@ -371,7 +407,7 @@ function musicStop(){ if (musicTimer){ clearInterval(musicTimer); musicTimer = n
 function syncMusic(){ if (settings.music) musicStart(); else musicStop(); }
 
 const metaTheme = document.querySelector('meta[name="theme-color"]');
-if (metaTheme) metaTheme.setAttribute('content', THEME === 'blue' ? '#3d5aab' : '#eef1f8');
+if (metaTheme) metaTheme.setAttribute('content', THEME === 'blue' ? '#27428f' : '#eef1f8');
 
 document.title = CONFIG.name;
 document.querySelectorAll('[data-name]').forEach(function(el){ el.textContent = CONFIG.name; });
@@ -434,7 +470,8 @@ const state = {
   score: 0,
   best: 0,
   over: false,
-  busy: false
+  busy: false,
+  streak: 0
 };
 
 /* ---------- عناصر ---------- */
@@ -696,6 +733,7 @@ function startDrag(e, idx){
 
   e.preventDefault();
   SFX.tap();
+  refreshBoardRect();
   const rect = pieceEl.getBoundingClientRect();
   const ts = piece.ts || 20;
 
@@ -833,6 +871,7 @@ function placePiece(piece, r, c){
     state.score += gain;
     updateHUD(true);
   }
+  state.streak = lines > 0 ? state.streak + 1 : 0;
 
   if (lines === 0){
     state.busy = true;
@@ -846,12 +885,35 @@ function placePiece(piece, r, c){
   for (let i = 0; i < cols.length; i++) for (let rr = 0; rr < N; rr++) ids[rr * N + cols[i]] = 1;
   const idList = Object.keys(ids).map(Number);
 
+  let filled = 0;
+  for (let rr = 0; rr < N; rr++) for (let cc = 0; cc < N; cc++) if (state.grid[rr][cc] !== null) filled++;
+  const boardCleared = (filled - idList.length) <= 0;
+
+  const center = clearCenter(idList);
+  const clrColors = [];
+  for (let i = 0; i < idList.length; i++){
+    const v = state.grid[Math.floor(idList[i] / N)][idList[i] % N];
+    if (v && clrColors.indexOf(v) === -1) clrColors.push(v);
+  }
+  if (!clrColors.length) clrColors = CONFIG.colors.slice(0, 3);
+
+  let popText = '';
+  if (boardCleared) popText = 'ممتاز';
+  else if (state.streak >= 2) popText = 'كومبو ' + state.streak;
+  else if (combo) popText = 'كومبو';
+
+  // وميض على الخط قبل ما يختفي
+  setTimeout(function(){ flashCells(idList); }, 40);
+
   setTimeout(function(){
     for (let i = 0; i < idList.length; i++) cells[idList[i]].classList.add('clearing');
-    showFloat(gain, combo, lines);
+    showFloat(gain, center.x, center.y, lines > 1);
+    if (popText) showPop(popText, center.x, center.y - cellSize * 0.15, boardCleared);
+    if (lines >= 2 || boardCleared) showBurst(center.x, center.y, clrColors);
+    flashScore();
     haptic(combo ? [12, 40, 18] : 14);
-    if (combo) SFX.combo(); else SFX.clear();
-  }, 110);
+    if (boardCleared) SFX.combo(); else if (combo) SFX.combo(); else SFX.clear();
+  }, 150);
 
   setTimeout(function(){
     for (let i = 0; i < rows.length; i++) for (let cc = 0; cc < N; cc++) state.grid[rows[i]][cc] = null;
@@ -862,12 +924,67 @@ function placePiece(piece, r, c){
   }, 430);
 }
 
-function showFloat(gain, combo, lines){
+function showFloat(gain, x, y, big){
   const el = document.createElement('div');
-  el.className = 'float' + (combo ? ' combo' : '');
-  el.textContent = (combo ? 'كومبو ' : '') + '+' + gain;
+  el.className = 'float' + (big ? ' combo' : '');
+  el.textContent = '+' + gain;
+  el.style.left = (x + cellSize * 0.55) + 'px';
+  el.style.top = (y + cellSize * 0.95) + 'px';
   boardEl.appendChild(el);
   setTimeout(function(){ el.remove(); }, 1000);
+}
+
+function clearCenter(idList){
+  let sx = 0, sy = 0;
+  for (let i = 0; i < idList.length; i++){
+    const idx = idList[i], rr = Math.floor(idx / N), cc = idx % N;
+    sx += (cc + 0.5) * cellSize;
+    sy += (rr + 0.5) * cellSize;
+  }
+  return {x: sx / idList.length, y: sy / idList.length};
+}
+
+function flashCells(idList){
+  for (let i = 0; i < idList.length; i++) cells[idList[i]].classList.add('flash');
+  setTimeout(function(){
+    for (let i = 0; i < idList.length; i++) cells[idList[i]].classList.remove('flash');
+  }, 360);
+}
+
+function showPop(text, x, y, big){
+  const el = document.createElement('div');
+  el.className = 'pop' + (big ? ' big' : '');
+  el.textContent = text;
+  el.style.left = x + 'px';
+  el.style.top = y + 'px';
+  boardEl.appendChild(el);
+  setTimeout(function(){ el.remove(); }, 1040);
+}
+
+function showBurst(x, y, colors){
+  const el = document.createElement('div');
+  el.className = 'burst';
+  el.style.left = x + 'px';
+  el.style.top = y + 'px';
+  const n = 20;
+  for (let i = 0; i < n; i++){
+    const s = document.createElement('i');
+    s.style.setProperty('--a', (360 / n) * i + Math.random() * 14 + 'deg');
+    s.style.setProperty('--d', (40 + Math.random() * 70).toFixed(0) + 'px');
+    s.style.setProperty('--sz', (8 + Math.random() * 9).toFixed(0) + 'px');
+    s.style.setProperty('--dl', (Math.random() * 80).toFixed(0) + 'ms');
+    s.style.setProperty('--sc', colors[i % colors.length]);
+    el.appendChild(s);
+  }
+  boardEl.appendChild(el);
+  setTimeout(function(){ el.remove(); }, 950);
+}
+
+function flashScore(){
+  scoreEl.classList.remove('hit');
+  void scoreEl.offsetWidth;
+  scoreEl.classList.add('hit');
+  setTimeout(function(){ scoreEl.classList.remove('hit'); }, 480);
 }
 
 function afterMove(){
@@ -911,6 +1028,7 @@ function newGame(){
   state.score = 0;
   state.over = false;
   state.busy = false;
+  state.streak = 0;
   drag = null;
   const oldGhost = document.getElementById('ghost');
   if (oldGhost) oldGhost.remove();
@@ -936,25 +1054,35 @@ function mkPiece(rows, color){
   return {cells: cells, w: w, h: rows.length, color: color, used: false, ts: 22};
 }
 function seedDemo(){
-  const MASK = [
-    [1,1,0,0,2,2],
-    [1,0,0,0,0,0],
-    [0,0,3,3,0,0],
-    [0,0,3,0,0,0],
-    [5,5,0,0,4,4],
-    [5,0,0,0,0,6]
-  ];
   const cols = CONFIG.colors;
-  state.grid = MASK.map(function(row){ return row.map(function(v){ return v ? cols[(v - 1) % cols.length] : null; }); });
-  state.score = 120;
-  state.best = 120;
+  const grid = [];
+  for (let r = 0; r < N; r++){
+    const row = [];
+    for (let c = 0; c < N; c++) row.push(null);
+    grid.push(row);
+  }
+  const R = Math.floor(N / 2), C1 = Math.floor(N / 3), C2 = C1 + 1;
+  // صف شبه كامل + عمود شبه كامل، وحركة واحدة تعمل كومبو
+  for (let c = 0; c < N; c++) if (c !== C1 && c !== C2) grid[R][c] = cols[c % cols.length];
+  for (let r = 0; r < N; r++) if (r !== R && r !== R + 1) grid[r][C1] = cols[(r + 2) % cols.length];
+  const SPOTS = [[0,5],[0,6],[1,6],[2,7],[3,7],[5,7],[5,6],[6,0],[6,5],[6,6],[7,0],[7,5],[7,6],[1,0],[2,0],[3,0]];
+  for (let i = 0; i < SPOTS.length; i++){
+    const r = SPOTS[i][0], c = SPOTS[i][1];
+    if (r === R || c === C1) continue;
+    if (grid[r][c] === null) grid[r][c] = cols[(r * 3 + c) % cols.length];
+  }
+  state.grid = grid;
+  state.score = 240;
+  state.best = 240;
   state.over = false;
   state.busy = false;
-  state.tray = [mkPiece(['XX','XX'], cols[1]), mkPiece(['XXX'], cols[3]), mkPiece(['X.','XX'], cols[0])];
+  state.streak = 0;
+  state.tray = [mkPiece(['XX','X.'], cols[1]), mkPiece(['XXX'], cols[3]), mkPiece(['XX','XX'], cols[0])];
   paint();
   updateHUD(false);
   renderTray();
   if (hintEl) hintEl.classList.remove('show');
+  requestAnimationFrame(function(){ layout(); });
 }
 
 /* ---------- الأحداث ---------- */
